@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content%}
+<div class="container">
+    <div class="jumbotron">
+        <div class="card card-body">
+            <h1 style="text-align:center">Registration Form for Realtor</h1>
+            {% if registered %}
+            <h1>ThankYou for Registration</h1>
+            <h2>Please wait for Admin's Approval...!! <a href="#">Login</a></h2>
+            {% else %}
+            <form enctype="multipart/form-data" method="POST">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6">
+                       {{ form4.username | as_crispy_field}}
+                    </div>
+                    <div class="col-md-6">
+                       {{ form4.email | as_crispy_field}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                       {{ form5.phone | as_crispy_field}}
+                    </div>
+                    <div class="col-md-6">
+                       {{ form5.address | as_crispy_field}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                       {{ form5.lic_no | as_crispy_field}}
+                    </div>
+                    <div class="col-md-6">
+                       {{ form5.lic_img | as_crispy_field}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                       {{ form5.photo | as_crispy_field}}
+                    </div>
+                    <div class="col-md-6">
+                       {{ form4.password | as_crispy_field}}
+                    </div>
+                </div>
+                <input type="submit" value="REGISTER">
+            </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+

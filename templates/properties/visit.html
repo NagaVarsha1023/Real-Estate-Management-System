@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <div class="card p-4 mt-4">
+        <h2 class="text-center">
+            Visit Form
+        </h2>
+        <form method="POST">
+            {% csrf_token %}
+            <!-- Property Name -->
+            <div class="mb-3">
+                <label>Property Name</label>
+                <input type="text"
+                       class="form-control"
+                       value="{{ property.name }}"
+                       readonly>
+            </div>
+
+            <!-- Area -->
+            <div class="mb-3">
+                <label>Area</label>
+                <input type="text"
+                       class="form-control"
+                       value="{{ property.area }}"
+                       readonly>
+            </div>
+
+            <!-- Date -->
+            <div class="mb-3">
+                <label>Date</label>
+                <input type="date"
+                       class="form-control"
+                       name="date"
+                       value="{{ date }}">
+            </div>
+
+            <!-- Time -->
+            <div class="mb-3">
+                <label>Time</label>
+                <input type="time"
+                       class="form-control"
+                       name="time"
+                       value="{{ time }}">
+            </div>
+
+            <!-- Check Facilities -->
+            <div class="text-center">
+                <button type="submit"
+                        name="check"
+                        class="btn btn-primary">
+                    Check Facilities
+                </button>
+            </div>
+        </form>
+
+        {% if show_facilities %}
+        <div class="mt-4">
+            <h3 class="text-center">
+                Facilities
+            </h3>
+            <div class="row text-center mt-4">
+                <div class="col-md-6 text-center">
+                    <i class="bi bi-car-front fs-1"></i>
+                    <h5>Parking</h5>
+                </div>
+                <div class="col-md-6 text-center">
+                    <i class="bi bi-camera-video fs-1"></i>
+                    <h5>Camera 24/7</h5>
+                </div>
+                <div class="col-md-6 text-center">
+                    <i class="bi bi-shield-check fs-1"></i>
+                    <h5>Security</h5>
+                </div>
+                <div class="col-md-6 text-center">
+                    <i class="bi bi-building fs-1"></i>
+                    <h5>Lift</h5>
+                </div>
+                <div class="col-md-6 text-center">
+                    <i class="bi bi-water fs-1"></i>
+                    <h5>Water 24/7</h5>
+                </div>
+                <div class="col-md-6 text-center">
+                    <i class="bi bi-lightning-charge fs-1"></i>
+                    <h5>Electricity</h5>
+                </div>
+            </div>
+            <hr>
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-md-6 text-center">
+                        <h5>
+                            Price: <br> ₹{{ property.price }}
+                        </h5>
+                    </div>
+                    <div class="col-md-6 text-center">
+                        <h5>
+                            Advance: <br> ₹{{ adv }}
+                        </h5>
+                    </div>
+                    <div class="col-md-6 text-center">
+                        <h5>
+                            Maintenance <br> ₹1000
+                        </h5>
+                    </div>
+                    <div class="col-md-6 text-center">
+                        <h5>
+                            Water Bill <br> ₹100
+                        </h5>
+                    </div>
+                </div>
+            </div>
+        
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden"
+                       name="date"
+                       value="{{ date }}">
+                <input type="hidden"
+                       name="time"
+                       value="{{ time }}">
+                <div class="text-center mt-4">
+                    <button type="submit"
+                            name="book_visit"
+                            class="btn btn-success">
+                        Book a Visit
+                    </button>
+                </div>
+            </form>
+        </div>
+        {% endif %}
+
+        {% if msg %}
+            <div class="alert alert-success mt-4">
+                {{ msg }}
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

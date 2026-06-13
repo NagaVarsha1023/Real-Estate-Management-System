@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div class="container">
+        <div class="jumbotron">
+            <h3 class="text-center">Book Your House</h3>
+            <h5>Booking Form</h5>
+            <form method="POST">
+            {% csrf_token %}
+            <!-- Property ID -->
+            <div class="mb-3">
+                <label>Property ID</label>
+                <input type="number"
+                       class="form-control"
+                       value="{{ property.id }}"
+                       readonly>
+            </div>
+
+            <!-- Property Name -->
+            <div class="mb-3">
+                <label>Property Name</label>
+                <input type="text"
+                       class="form-control"
+                       value="{{ property.name }}"
+                       readonly>
+            </div>
+
+            <!-- owner Name -->
+            <div class="mb-3">
+                <label>Owner Name</label>
+                <input type="text"
+                       class="form-control"
+                       value="{{ property.owner_name }}"
+                       readonly>
+            </div>
+
+            <!-- Area -->
+            <div class="mb-3">
+                <label>Area</label>
+                <input type="text"
+                       class="form-control"
+                       value="{{ property.area }}"
+                       readonly>
+            </div>
+
+            <!-- Rent Amount -->
+            <div class="mb-3">
+                <label>Rent</label>
+                <input type="number"
+                       class="form-control"
+                       value="{{ property.price }}"
+                       readonly>
+            </div>
+
+            <!-- Rent Advance Amount -->
+            <div class="mb-3">
+                <label>Advance Amount</label>
+                <input type="number"
+                       class="form-control"
+                       value="{{ adv }}"
+                       readonly>
+            </div>
+
+            <!-- Token Advance -->
+            <div class="mb-3">
+                <label>Token Advance</label>
+                <input type="number"
+                       class="form-control"
+                       name="tadv"
+                       value="{{ tadv }}">
+            </div>
+
+            <p class="text-center">Token Advance must be 10% of main advance</p>
+
+            <!-- Book -->
+            <div class=>
+                <button type="submit"
+                        name="book"
+                        class="btn btn-success">
+                    Book
+                </button>
+            </div>
+        </form>
+        {% if msg == "Booking Successful" %}
+            <div class="alert alert-success mt-4">
+                <h3>{{ msg }}</h3>
+            </div>
+        {% else %}
+            <div >
+                 <h3>{{ msg }}</h3>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

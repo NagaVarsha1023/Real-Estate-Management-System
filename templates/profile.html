@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <div class="jumbotron">
+        <h1>{{ user.username }}'s Profile</h1>
+        <br>
+        <div class="row">
+            <!-- LEFT SIDE -->
+            <div class="col-md-6">
+                <p>Email: {{ user.email }}</p>
+                {% if userdata %}
+                    <h4>User Details</h4>
+                    <p>Phone: {{ userdata.phone }}</p>
+                    <p>House No: {{ userdata.house_no }}</p>
+                    <p>Landmark: {{ userdata.landmark }}</p>
+                    <p>Street: {{ userdata.street }}</p>
+                    <p>City: {{ userdata.city }}</p>
+                    <p>State: {{ userdata.state }}</p>
+                    <p>Zipcode: {{ userdata.zipcode }}</p>
+                {% endif %}
+                {% if realtor %}
+                    <h4>Realtor Details</h4>
+                    <p>Phone: {{ realtor.phone }}</p>
+                    <p>Address: {{ realtor.address }}</p>
+                    <p>License No: {{ realtor.lic_no }}</p>
+                    <p>License No: {{ realtor.is_approved }}</p>
+                    <p>License Pic:</p>
+                    {% if realtor and realtor.lic_img %}
+                        <img src="{{ realtor.lic_img.url }}" height="300" width="300">
+                    {% endif %}
+                {% endif %}
+            </div>
+            <!-- RIGHT SIDE -->
+            <div class="col-md-6">
+                <p>Profile Pic:</p>
+                {% if userdata and userdata.userpic %}
+                    <img src="{{ userdata.userpic.url }}" height="300" width="300">
+                {% elif realtor and realtor.photo %}
+                    <img src="{{ realtor.photo.url }}" height="300" width="300">
+                {% endif %}
+                <br><br>
+                <a class="btn btn-primary" href="{% url 'update' %}">Update</a>
+            </div>
+        </div>
+        {% if not realtor %}
+            <!-- visits table -->
+            <h2 class="text-center mt-4">
+                My Visits
+            </h2>
+            <table class="table table-bordered table-striped mt-4">
+                <thead class="table-dark">
+                    <tr>
+                        <th>S.No</th>
+                        <th>Property Name</th>
+                        <th>Area</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Book</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for v in visits %}
+                    <tr >
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ v.property.name }}</td>
+                        <td>{{ v.property.area }}</td>
+                        <td>{{ v.date }}</td>
+                        <td>{{ v.time }}</td>
+                        <td>
+                            <a href="{% url 'bookhouse' id=v.property.id %}">
+                                <i class="bi bi-check-circle"></i>
+                            </a>
+                        </td>
+                        <td>
+                            <a href="#">
+                                <i class="bi bi-trash3-fill"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">
+                            No visits booked
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <!-- visits table -->
+            <h2 class="text-center mt-4">
+                Booked properties
+            </h2>
+            <table class="table table-bordered table-striped mt-4">
+                <thead class="table-dark">
+                    <tr>
+                        <th>S.No</th>
+                        <th>Property Name</th>
+                        <th>Buyer Name</th>
+                        <th>Owner Name</th>
+                        <th>Price</th>
+                        <th>Realtor Charge</th>
+                        <th>Agreement</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in booked %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ b.property.name }}</td>
+                        <td>{{ b.user.username }}</td>
+                        <td>{{ b.owner_name }}</td>
+                        <td>₹{{ b.property_price }}</td>
+                        <td>₹{{ b.realtor_charge }}</td>
+                        <td>
+                            <a href="{% url 'agreement' b.id %}">
+                                <i class="bi bi-file-earmark-text-fill"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center">
+                            No bookings found
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

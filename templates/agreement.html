@@ -1,0 +1,182 @@
+
+
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    {% if not agreement_created %}
+
+    <div class="card p-4">
+
+        <h2 class="text-center mb-4">
+            Agreement Form
+        </h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <h4>First Party Details</h4>
+
+            <div class="mb-3">
+                <label>First Party Name</label>
+                <input type="text"
+                       class="form-control"
+                       name="owner_name"
+                       value="{{ owner_name }}"
+                       readonly>
+            </div>
+
+            <div class="mb-3">
+                <label>Phone</label>
+                <input type="text"
+                       class="form-control"
+                       name="owner_phone">
+            </div>
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email"
+                       class="form-control"
+                       name="owner_email">
+            </div>
+
+            <div class="mb-3">
+                <label>Address</label>
+                <textarea class="form-control"
+                          name="owner_address"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label>Property Price</label>
+                <input type="number"
+                       class="form-control"
+                       name="property_price">
+            </div>
+
+            <div class="mb-3">
+                <label>Stamp Paper Price</label>
+
+                <select class="form-control"
+                        name="stamp_price">
+
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                    <option value="200">200</option>
+                    <option value="300">300</option>
+
+                </select>
+            </div>
+
+            <hr>
+
+            <h4>Second Party Details</h4>
+
+            <div class="mb-3">
+                <label>Buyer Name</label>
+                <input type="text"
+                       class="form-control"
+                       name="buyer_name">
+            </div>
+
+            <div class="mb-3">
+                <label>Phone</label>
+                <input type="text"
+                       class="form-control"
+                       name="buyer_phone">
+            </div>
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email"
+                       class="form-control"
+                       name="buyer_email">
+            </div>
+
+            <div class="mb-3">
+                <label>Address</label>
+                <textarea class="form-control"
+                          name="buyer_address"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label>Advance Paid</label>
+                <input type="number"
+                       class="form-control"
+                       name="advance_paid">
+            </div>
+
+            <div class="text-center">
+                <button type="submit"
+                        class="btn btn-success">
+                    Create Agreement
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+    {% else %}
+
+    <div class="card p-5">
+
+        <h1 class="text-center">
+            Government Of PySpiders
+        </h1>
+
+        <hr>
+
+        <h3 class="text-center">
+            AGREEMENT DOCUMENT
+        </h3>
+
+        <br>
+
+        <h4>Ownership Details</h4>
+
+        <br>
+
+        <h5>First Party</h5>
+
+        <p><strong>Name:</strong> {{ owner_name }}</p>
+        <p><strong>Phone:</strong> {{ owner_phone }}</p>
+        <p><strong>Email:</strong> {{ owner_email }}</p>
+        <p><strong>Address:</strong> {{ owner_address }}</p>
+
+        <hr>
+
+        <h5>Second Party</h5>
+
+        <p><strong>Name:</strong> {{ buyer_name }}</p>
+        <p><strong>Phone:</strong> {{ buyer_phone }}</p>
+        <p><strong>Email:</strong> {{ buyer_email }}</p>
+        <p><strong>Address:</strong> {{ buyer_address }}</p>
+
+        <hr>
+
+        <p><strong>Property Price:</strong> ₹{{ property_price }}</p>
+
+        <p><strong>Stamp Paper Price:</strong> ₹{{ stamp_price }}</p>
+
+        <p><strong>Advance Paid:</strong> ₹{{ advance_paid }}</p>
+
+        <p><strong>Remaining Amount:</strong> ₹{{ remaining_amount }}</p>
+
+        <br>
+
+        <p>
+            The remaining amount of ₹{{ remaining_amount }}
+            should be paid within 3 months from the date of agreement.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

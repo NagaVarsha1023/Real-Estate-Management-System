@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Enquiry Form</h1>
+    {% if s %}
+        <h1>ok</h1>
+    {% else %}
+        <form action="" method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <input type="submit" value="enquire">
+        </form>
+    {% endif %}
+{% endblock %}

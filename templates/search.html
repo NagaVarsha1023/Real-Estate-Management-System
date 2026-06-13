@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        {% for p in properties %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow">
+                <div class="card-body">
+                    <a href="{% url 'property_details' p.id %}">
+                        <img src="{{ p.property_image.url }}"
+                                    class="card-img-top"
+                                    style="height:250px; object-fit:cover;">
+                    </a>
+                    <h3 class="card-title">
+                        {{ p.name }}
+                    </h3>
+                    <p class="card-text">
+                        <strong>Owner:</strong> {{ p.owner_name }}
+                    </p>
+                    <p class="card-text">
+                        <strong>Price:</strong> ₹{{ p.price }}
+                    </p>
+                </div>  
+            </div>
+        </div>
+        {% empty %}
+        <h3>No properties found</h3>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

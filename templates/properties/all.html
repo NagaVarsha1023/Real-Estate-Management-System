@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div class="container">
+        <div class="jumbotron">
+            <div class="text-center">
+                <ul class="nav nav-tabs justify-content-center mt-4">
+                    <li class="nav-item">
+                        <a href="?type=all" class="nav-link {% if request.GET.type == 'all' or not request.GET.type %}active{% endif %}">
+                            All
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="?type=rental" class="nav-link {% if request.GET.type == 'rental' %}active{% endif %}">
+                            Rent
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="?type=buy" class="nav-link {% if request.GET.type == 'buy' %}active{% endif %}">
+                            Buy
+                        </a>
+                    </li>
+
+                </ul>
+                <br>
+                <div class="row">
+                {% for i in properties %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            {% if i.property_image %}
+                                <a href="{% url 'property_details' id=i.id %}">
+                                    <img src="{{ i.property_image.url }}" alt="" class="card-img-top" style="height:200px; object-fit:cover;">
+                                </a>
+                            {% endif %}
+                            <p>{{i.name}}</p>
+                            <p>{{i.price}}</p>
+                            <p>{{i.address}}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

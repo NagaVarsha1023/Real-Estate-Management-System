@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <div class="jumbotron">
+        <div class="card card-body">
+            <form action="{% url 'property' %}" enctype="multipart/form-data" method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label>Name</label>
+                    {{ form.name }}
+                </div>
+                <div class="mb-3">
+                    <label>Property Type</label>
+                    {{ form.property_type }}
+                </div>
+                <div class="mb-3">
+                    <label>Price</label>
+                    {{ form.price }}
+                </div>
+                <div class="mb-3">
+                    <label>Floors</label>
+                    {{ form.floors }}
+                </div>
+                <div class="mb-3">
+                    <label>Category</label>
+                    {{ form.category }}
+                </div>
+                <div class="mb-3">
+                    <label>Age</label>
+                    {{ form.age }}
+                </div>
+                <div class="mb-3">
+                    <label>Area</label>
+                    {{ form.area }}
+                </div>
+                <div class="mb-3">
+                    <label>City</label>
+                    {{ form.city }}
+                </div>
+                <div class="mb-3">
+                    <label>No of Rooms</label>
+                    {{ form.no_of_rooms }}
+                </div>
+                <div class="mb-3">
+                    <label>No of Bathrooms</label>
+                    {{ form.no_of_bathrooms }}
+                </div>
+                <div class="mb-3">
+                    <label>Balcony</label>
+                    {{ form.balcony }}
+                </div>
+                <div class="mb-3">
+                    <label>Attached Bathroom</label>
+                    {{ form.attached_bathroom }}
+                </div>
+                <div class="mb-3">
+                    <label>Owner Name</label>
+                    {{ form.owner_name }}
+                </div>
+                <div class="mb-3">
+                    <label>Property Image</label>
+                    {{ form.property_image }}
+                </div>
+                <div class="mb-3">
+                    <label>Property Image</label>
+                    {{ form.verdict }}
+                </div>
+                <input type="submit" value="save">
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
